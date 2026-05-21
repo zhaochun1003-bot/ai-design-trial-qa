@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 设计试跑 · 问题 QA · 5/21</title>
+  <style>
+    :root {
+      --bg: #111113;
+      --surface: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.07);
+      --text: rgba(255,255,255,0.9);
+      --text-2: rgba(255,255,255,0.6);
+      --text-3: rgba(255,255,255,0.35);
+      --brand: #5B9BF8;
+      --brand-soft: rgba(91,155,248,0.1);
+      --c-green: #6EE7B7;
+      --c-orange: #FB923C;
+      --font-sf: "SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,sans-serif;
+      --font-sc: "Noto Sans SC","PingFang SC",-apple-system,sans-serif;
+      --font-mono: "SF Mono",ui-monospace,Monaco,Consolas,monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sc);
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 28px 80px; }
+
+    .hero {
+      padding: 72px 0 40px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-3);
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: var(--font-sf);
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .hero-desc {
+      font-size: 15px;
+      color: var(--text-2);
+      line-height: 1.65;
+      margin-bottom: 20px;
+      max-width: 100%;
+    }
+    .highlight {
+      width: 100%;
+      text-align: left;
+      border-left: 2px solid var(--brand);
+      padding: 12px 16px;
+      background: var(--brand-soft);
+      border-radius: 0 8px 8px 0;
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .highlight strong { color: var(--brand); font-weight: 600; }
+
+    .section {
+      padding: 52px 0;
+      border-top: 1px solid var(--border);
+    }
+    .sh {
+      font-family: var(--font-sf);
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .sh span {
+      font-family: var(--font-sc);
+      font-size: 15px;
+      color: var(--brand);
+      font-weight: 700;
+      background: var(--brand-soft);
+      padding: 2px 10px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .p {
+      font-size: 15px;
+      color: var(--text-2);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .p:last-child { margin-bottom: 0; }
+    .p strong { color: var(--text); font-weight: 500; }
+
+    .sub-h {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 24px 0 10px;
+    }
+    .sub-h:first-of-type { margin-top: 8px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+    }
+    .card:last-child { margin-bottom: 0; }
+    .card-t {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .card-b {
+      font-size: 14px;
+      color: var(--text-2);
+      line-height: 1.7;
+    }
+    .card-lk {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--brand);
+      text-decoration: none;
+      margin-top: 8px;
+      display: inline-block;
+    }
+    .card-lk:hover { text-decoration: underline; }
+
+    .callout {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-2);
+      background: var(--brand-soft);
+      border: 1px solid rgba(91,155,248,0.2);
+      border-left: 2px solid var(--brand);
+    }
+    .callout b {
+      color: var(--brand);
+      font-size: 13px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .asset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 16px 0;
+    }
+    @media (max-width: 600px) {
+      .asset-grid { grid-template-columns: 1fr; }
+    }
+    .asset-item {
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--brand);
+    }
+    .asset-item b {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .asset-item span {
+      font-size: 12px;
+      color: var(--text-2);
+      line-height: 1.55;
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin: 12px 0 16px;
+    }
+    @media (max-width: 600px) {
+      .check-grid { grid-template-columns: 1fr; }
+    }
+    .check-grid li {
+      list-style: none;
+      font-size: 13px;
+      color: var(--text-2);
+      padding: 8px 10px 8px 28px;
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      line-height: 1.5;
+    }
+    .check-grid li::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 13px;
+      width: 8px;
+      height: 8px;
+      border: 1.5px solid var(--text-3);
+      border-radius: 2px;
+    }
+
+    .tracks {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .tracks .card {
+      border-left: 2px solid var(--brand);
+      margin-bottom: 0;
+    }
+
+    .tl { position: relative; padding-left: 20px; margin-top: 8px; }
+    .tl::before {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 4px;
+      bottom: 4px;
+      width: 1.5px;
+      background: linear-gradient(var(--brand), transparent);
+    }
+    .tl-i { position: relative; padding-bottom: 14px; }
+    .tl-i:last-child { padding-bottom: 0; }
+    .tl-i::before {
+      content: '';
+      position: absolute;
+      left: -18px;
+      top: 8px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand);
+    }
+    .tl-i p {
+      font-size: 14px;
+      color: var(--text-2);
+      line-height: 1.65;
+    }
+    .tl-i p strong { color: var(--text); font-weight: 600; }
+
+    .note {
+      font-size: 12px;
+      color: var(--text-3);
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    .footer {
+      padding: 36px 0 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-3);
+      font-family: var(--font-mono);
+      border-top: 1px solid var(--border);
+      margin-top: 52px;
+    }
+
+    @media (max-width: 768px) {
+      .wrap { padding: 0 16px 64px; }
+      .hero { padding: 48px 0 32px; }
+      .hero h1 { font-size: 28px; }
+      .hero-desc { font-size: 14px; }
+    }
+
+    @media print {
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .wrap { max-width: none; }
+      a { text-decoration: underline; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="hero-label">AI 转型专项 · 5/21 例会整理</div>
+    <h1>AI 设计试跑 · 问题 QA</h1>
+    <p class="hero-desc">主 Skill 出 HTML 设计稿的试跑常见问题：怎么用、该沉淀哪些资产、各业务可参考的做法。（5/21 例会整理）</p>
+    <div class="highlight">
+      <strong>一句话：</strong>不要把所有事一次性丢给 AI。先拆清需求，再沉淀 Skill、页面骨架、模块实例与标准样例 <strong>Uikit</strong>。
+    </div>
+  </header>
+
+  <!-- 一、生成前 -->
+  <section class="section" id="s1">
+    <h2 class="sh"><span>一</span>生成前先想清楚</h2>
+
+    <h3 class="sub-h">何时不要直接开主 Skill？</h3>
+    <p class="p">原型粗糙、流程未定、结构还在变、需求还要 AI 帮忙理解时，<strong>不要直接进主 Skill</strong>。</p>
+    <p class="p">先拆流程和原型，再进主 Skill 或业务 Skill。主 Skill 适合「页面已明确」的生产；前后段建议<strong>分开会话</strong>。</p>
+
+    <h3 class="sub-h">PRD 能不能整包丢？</h3>
+    <p class="p"><strong>不建议。</strong>先确认目标页面、流程、规则、状态、组件边界；信息不够就退回产品补（样本里约 8 条曾因此退回）。</p>
+    <p class="p">复杂需求可先让 AI 做拆解和缺口检查。复杂增值类场景若 PRD 整包直丢，易整体理解偏差。</p>
+  </section>
+
+  <!-- 二、给 AI 什么 -->
+  <section class="section" id="s2">
+    <h2 class="sh"><span>二</span>给 AI 什么材料</h2>
+
+    <h3 class="sub-h">只写规则为什么不够？</h3>
+    <p class="p">AI 会选择性理解、也会偷懒。接近 1:1 还原时，结构上通常需要四层：</p>
+
+    <div class="asset-grid">
+      <div class="asset-item"><b>业务场景 Skills</b><span>WHAT / WHY，可推理的规则</span></div>
+      <div class="asset-item"><b>页面骨架</b><span>基础框架不跑偏</span></div>
+      <div class="asset-item"><b>模块实例代码</b><span>复杂交互常需 JS + 规则</span></div>
+      <div class="asset-item"><b>标准样例 Uikit</b><span>HOW，可复用的 HTML 对照</span></div>
+    </div>
+
+    <p class="p">日常单次产出是 <strong>Daily HTML</strong>；稳定后可升格入样例库。业务特例写在业务 Skill / Uikit，<strong>避免污染主 Skill</strong>。</p>
+
+    <div class="card" style="margin-top:20px">
+      <div class="card-t">资产口径</div>
+      <div class="card-b">口诀、何时写 Skill / Uikit、资产分层等，以团队指引为准。</div>
+      <a href="https://365.kdocs.cn/l/cigspyY98aZ1" class="card-lk" target="_blank" rel="noopener">→ KUSX AI 设计指引与工作流程</a>
+    </div>
+
+    <h3 class="sub-h">哪些值得沉淀？</h3>
+    <div class="callout">
+      <b>口诀</b>
+      会变的选择题 → Skills；不变的填空题 → 骨架样例；已上线具体页 → 业务页样例（Uikit）。
+    </div>
+    <p class="p">优先沉淀：结构稳定、高频复用、生成成本高的模块。</p>
+    <ul class="check-grid">
+      <li>管理后台骨架、命令栏、表格列</li>
+      <li>顶部栏、侧边栏、分享面板</li>
+      <li>对话框标题栏、窗格结构</li>
+      <li>工具栏、AI 工具栏</li>
+      <li>常用图标与组件规则</li>
+      <li>线上稳定迭代的页面模块</li>
+    </ul>
+    <p class="p">满足「结构稳定 / 生成成本高 / 高频重复」时，做 <strong>Uikit</strong>，而不是继续加长 Skills。</p>
+
+    <h3 class="sub-h">图标为什么总错？</h3>
+    <p class="p">不要主要靠截图让 AI 找图标。更稳的是<strong>图标名称、关键词</strong>等准确命名。</p>
+    <p class="p">主 Skill <strong>3.3</strong> 起图标自动接入有改善；业务特殊图标仍要在规则里写清命名。</p>
+
+    <h3 class="sub-h">Figma / MCP 够不够？</h3>
+    <p class="p"><strong>不够。</strong>图层命名、分组、嵌套会影响理解；稿子乱，读出来也容易错。</p>
+    <p class="p">Figma 适合过渡；终局仍要沉淀成 Skills、Uikit 与可复用页面。</p>
+  </section>
+
+  <!-- 三、出错了 -->
+  <section class="section" id="s3">
+    <h2 class="sh"><span>三</span>生成不对时怎么办</h2>
+
+    <p class="p">不要只截图标错反复改。先问 AI 属于哪一类：</p>
+    <div class="asset-grid">
+      <div class="asset-item" style="border-top-color: var(--c-orange)"><b>规则没写清楚</b><span>补规则或模块边界说明</span></div>
+      <div class="asset-item" style="border-top-color: var(--c-orange)"><b>Skill 没调用到</b><span>补场景声明、截图、实例</span></div>
+      <div class="asset-item" style="border-top-color: var(--c-green)"><b>模型幻觉</b><span>拆模块、固化实例后再继续</span></div>
+      <div class="asset-item" style="border-top-color: var(--brand)"><b>反馈主 Skill</b><span>主干能力缺口走验证表</span></div>
+    </div>
+
+    <p class="p">页面越改越乱 → 拆小模块；单模块调对后 → 马上固化成规则与实例。</p>
+    <p class="note">跨场景（如文字 → 表格工具栏）须同时给业务场景、模块规则、截图，否则场景 Skill 可能不触发。</p>
+  </section>
+
+  <!-- 四、交付 -->
+  <section class="section" id="s4">
+    <h2 class="sh"><span>四</span>交付与练手</h2>
+
+    <h3 class="sub-h">交付物是什么？</h3>
+    <p class="p">当前主要是 <strong>HTML 预览</strong>（Daily）和页面级对照；稳定后升格 <strong>Uikit</strong>。AI 产出 HTML 按设计组有序归档（与 Figma 逻辑一致）。</p>
+    <p class="p">原则：<strong>谁产出，谁验收。</strong></p>
+
+    <h3 class="sub-h">练手建议</h3>
+    <div class="tl">
+      <div class="tl-i"><p><strong>1.</strong> 盘点本组适合 L0 / L1 或可批量复用的场景。</p></div>
+      <div class="tl-i"><p><strong>2.</strong> 选 1～2 个稳定场景继续跑，别一上来挑战最复杂页面。</p></div>
+      <div class="tl-i"><p><strong>3.</strong> 跑通的模块沉淀成 Skill、Uikit、规则与页面级对照。</p></div>
+    </div>
+    <p class="p" style="margin-top:16px">5 月练手找手感，6 月跑真实需求。重点是可复用、能交接、能验收的资产。</p>
+  </section>
+
+  <!-- 五、可对标的线索 -->
+  <section class="section" id="s5">
+    <h2 class="sh"><span>五</span>各方向可对标的线索</h2>
+    <p class="p" style="margin-bottom:12px">会上各业务方向试跑反馈摘要，便于同场景借鉴（非最终考核口径）。</p>
+    <div class="tracks">
+      <div class="card">
+        <div class="card-t">管理后台</div>
+        <div class="card-b">接近「规则 + 实例 + 页面级对照」样板，可继续沉淀命令栏、表格列、导航。</div>
+      </div>
+      <div class="card">
+        <div class="card-t">文档编辑</div>
+        <div class="card-b">工具栏、窗格等结构性问题多；跨场景（如文字→表格）须补齐规则与实例，适合沉淀业务 Uikit / 工具栏实例。</div>
+      </div>
+      <div class="card">
+        <div class="card-t">复杂增值类需求</div>
+        <div class="card-b">流程复杂时 PRD 整包直丢易崩，宜先拆流程再生成。</div>
+      </div>
+      <div class="card">
+        <div class="card-t">教学平台</div>
+        <div class="card-b">通用后台骨架不能硬套，需先做本业务页面骨架 Skill。</div>
+      </div>
+      <div class="card">
+        <div class="card-t">独立站</div>
+        <div class="card-b">不一定适合硬套 KD；重点从已实现页面反向提炼规范。</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">2026-05-21 · 与 QA 短版 md 同步 · <a href="https://365.kdocs.cn/l/ca399rpg5F2t" class="card-lk" target="_blank" rel="noopener">设计 AI 出图链路验证表</a></footer>
+</div>
+
+</body>
+</html>
